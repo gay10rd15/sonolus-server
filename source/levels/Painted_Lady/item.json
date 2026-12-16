@@ -1,0 +1,13 @@
+{
+	"version": 1,
+	"rating": 12,
+	"engine": "next-sekai",
+	"useSkin": { "useDefault": true },
+	"useBackground": { "useDefault": true },
+	"useEffect": { "useDefault": true },
+	"useParticle": { "useDefault": true },
+	"title": "Painted lady",
+	"artists": "late night drive home",
+	"author": "Gay10rd",
+	"tags": []
+}

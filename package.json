@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@next-sekai/sonolus-next-sekai-engine": "^2.19.0"
+  }
+}

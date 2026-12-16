@@ -1,0 +1,10 @@
+#!/bin/bash
+
+cd ~/sonoserver/
+
+npx @sonolus/pack
+npx @sonolus/generate-static
+
+git add .
+git commit -m "Initial server setup"
+git push -u origin main
