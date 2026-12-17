@@ -12,6 +12,9 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,5 +24,6 @@ jobs:
       - run: npx @sonolus/generate-static
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: static
-      - uses: actions/deploy-pages@v4
+          path: static # Verify this matches your @sonolus/generate-static output directory
+      - id: deployment
+        uses: actions/deploy-pages@v4
