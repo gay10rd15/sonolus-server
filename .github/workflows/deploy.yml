@@ -17,13 +17,25 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npx @sonolus/pack
-      - run: npx @sonolus/generate-static
-      - uses: actions/upload-pages-artifact@v4
+          node-version: 24
+
+      - name: Pack source files
+        run: npx @sonolus/pack
+
+      - name: Generate static server
+        run: npx @sonolus/generate-static
+
+      - name: Verify static output
+        run: ls -la ./static
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          path: static # Verify this matches your @sonolus/generate-static output directory
-      - id: deployment
+          path: ./static
+
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
